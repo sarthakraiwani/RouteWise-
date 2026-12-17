@@ -1,0 +1,10 @@
+Options -Indexes
+
+<FilesMatch "^(composer\.(json|lock)|.*\.sql|.*\.log|.*\.bak|.*\.ini)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^backup/ - [F,L]
+</IfModule>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#241b50">
+    <title>RouteWise | Where to go next...</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* Homepage-only design. Existing project pages and style.css remain untouched. */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            color: #fff;
+            background: #211a49;
+            text-align: left;
+        }
+
+        .rw-home {
+            min-height: 100vh;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(25, 20, 65, .88) 0%, rgba(34, 25, 83, .70) 43%, rgba(35, 24, 76, .12) 100%),
+                linear-gradient(0deg, rgba(25, 18, 61, .28), rgba(25, 18, 61, .08)),
+                url("images/routewise-hero.png") center center / cover no-repeat;
+        }
+
+        .rw-home::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 22% 40%, rgba(151, 93, 255, .22), transparent 38%);
+            pointer-events: none;
+        }
+
+        .rw-nav {
+            width: min(1380px, calc(100% - 64px));
+            min-height: 86px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            border-bottom: 1px solid rgba(255,255,255,.16);
+        }
+
+        .rw-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .rw-brand-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #a879ff, #6544df);
+            box-shadow: 0 8px 24px rgba(111, 75, 220, .35);
+            font-size: 23px;
+        }
+
+        .rw-brand-name {
+            display: block;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+            line-height: 1.1;
+        }
+
+        .rw-brand-tagline {
+            display: block;
+            margin-top: 4px;
+            color: rgba(255,255,255,.78);
+            font-size: 12px;
+            letter-spacing: .2px;
+        }
+
+        .rw-nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .rw-nav-links a {
+            color: rgba(255,255,255,.91);
+            text-decoration: none;
+            padding: 11px 15px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s ease;
+        }
+
+        .rw-nav-links a:hover,
+        .rw-nav-links a.rw-nav-active {
+            color: #33246f;
+            background: #fff;
+        }
+
+        .rw-hero {
+            width: min(1380px, calc(100% - 64px));
+            min-height: calc(100vh - 87px);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 48px 0 66px;
+            box-sizing: border-box;
+        }
+
+        .rw-hero-copy {
+            width: min(590px, 52%);
+            position: relative;
+            z-index: 2;
+            padding: 10px 0 24px;
+        }
+
+        .rw-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 20px;
+            padding: 9px 14px;
+            border: 1px solid rgba(255,255,255,.24);
+            border-radius: 999px;
+            color: #eee7ff;
+            background: rgba(255,255,255,.10);
+            backdrop-filter: blur(10px);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .4px;
+        }
+
+        .rw-eyebrow i { color: #ffd27a; }
+
+        .rw-hero h1 {
+            max-width: 590px;
+            margin: 0 0 20px;
+            color: #fff;
+            font-size: clamp(42px, 5.4vw, 72px);
+            line-height: 1.04;
+            letter-spacing: -2.8px;
+            font-weight: 800;
+        }
+
+        .rw-hero h1 span {
+            color: #c49aff;
+            text-shadow: 0 5px 28px rgba(175, 125, 255, .22);
+        }
+
+        .rw-description {
+            max-width: 490px;
+            margin: 0;
+            color: rgba(255,255,255,.86);
+            font-size: clamp(15px, 1.35vw, 18px);
+            line-height: 1.75;
+        }
+
+        .rw-features {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(82px, 1fr));
+            gap: 13px;
+            max-width: 510px;
+            margin: 30px 0 32px;
+        }
+
+        .rw-feature {
+            text-align: center;
+            color: rgba(255,255,255,.92);
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .rw-feature-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 9px;
+            border-radius: 16px;
+            color: #fff;
+            background: rgba(255,255,255,.13);
+            border: 1px solid rgba(255,255,255,.18);
+            backdrop-filter: blur(8px);
+            font-size: 18px;
+        }
+
+        .rw-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 13px;
+            max-width: 510px;
+        }
+
+        .rw-action {
+            min-width: 176px;
+            min-height: 52px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-sizing: border-box;
+            padding: 13px 22px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+        .rw-action:hover {
+            transform: translateY(-3px);
+        }
+
+        .rw-action-primary {
+            color: #fff;
+            background: linear-gradient(135deg, #a45df4, #7139d9);
+            box-shadow: 0 10px 28px rgba(119, 61, 220, .38);
+        }
+
+        .rw-action-primary:hover {
+            color: #fff;
+            box-shadow: 0 14px 32px rgba(119, 61, 220, .48);
+        }
+
+        .rw-action-light {
+            color: #39266f;
+            background: #fff;
+            box-shadow: 0 9px 24px rgba(14, 10, 40, .16);
+        }
+
+        .rw-action-light:hover { color: #39266f; }
+
+        .rw-secondary-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+            margin-top: 16px;
+        }
+
+        .rw-secondary-actions a {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 17px;
+            border: 1px solid rgba(255,255,255,.58);
+            border-radius: 999px;
+            color: #fff;
+            background: rgba(255,255,255,.07);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .rw-secondary-actions a:hover {
+            color: #34236e;
+            background: #fff;
+        }
+
+        .rw-bottom-note {
+            margin-top: 25px;
+            color: rgba(255,255,255,.68);
+            font-size: 11px;
+            letter-spacing: .25px;
+        }
+
+        @media (max-width: 900px) {
+            .rw-home {
+                background-position: 58% center;
+            }
+            .rw-home::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                background: rgba(27, 20, 68, .38);
+            }
+            .rw-nav {
+                width: calc(100% - 36px);
+                min-height: 76px;
+            }
+            .rw-hero {
+                width: calc(100% - 44px);
+                min-height: calc(100vh - 77px);
+            }
+            .rw-hero-copy {
+                width: min(590px, 75%);
+            }
+        }
+
+        @media (max-width: 620px) {
+            .rw-home {
+                background:
+                    linear-gradient(90deg, rgba(25, 20, 65, .90), rgba(34, 25, 83, .76)),
+                    url("images/routewise-hero.png") 59% center / cover no-repeat;
+            }
+            .rw-nav {
+                padding: 14px 0;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .rw-brand-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 13px;
+            }
+            .rw-brand-name { font-size: 22px; }
+            .rw-nav-links {
+                width: 100%;
+                justify-content: flex-start;
+                gap: 4px;
+            }
+            .rw-nav-links a {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+            .rw-hero {
+                width: calc(100% - 38px);
+                min-height: auto;
+                padding: 55px 0 65px;
+            }
+            .rw-hero-copy { width: 100%; }
+            .rw-hero h1 {
+                font-size: clamp(39px, 12vw, 58px);
+                letter-spacing: -1.8px;
+            }
+            .rw-description { font-size: 15px; }
+            .rw-features {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 6px;
+                margin: 25px 0;
+            }
+            .rw-feature { font-size: 10px; }
+            .rw-feature-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 13px;
+                font-size: 16px;
+            }
+            .rw-actions { gap: 10px; }
+            .rw-action {
+                flex: 1 1 145px;
+                min-width: 0;
+                min-height: 49px;
+                font-size: 14px;
+            }
+            .rw-secondary-actions a {
+                font-size: 12px;
+                padding: 9px 13px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="rw-home">
+        <header class="rw-nav">
+            <a class="rw-brand" href="index.html" aria-label="RouteWise home">
+                <span class="rw-brand-icon"><i class="fa-solid fa-location-dot"></i></span>
+                <span>
+                    <span class="rw-brand-name">RouteWise</span>
+                    <span class="rw-brand-tagline">Where to go next...</span>
+                </span>
+            </a>
+
+            <nav class="rw-nav-links" aria-label="Main navigation">
+                <a class="rw-nav-active" href="index.html"><i class="fa-solid fa-house"></i>&nbsp; Home</a>
+                <a href="about.html"><i class="fa-regular fa-circle-question"></i>&nbsp; About Us</a>
+                <a href="destinations.php"><i class="fa-solid fa-compass"></i>&nbsp; Explore Destinations</a>
+            </nav>
+        </header>
+
+        <section class="rw-hero">
+            <div class="rw-hero-copy">
+                <div class="rw-eyebrow">
+                    <i class="fa-solid fa-sparkles"></i>
+                    YOUR NEXT ADVENTURE STARTS HERE
+                </div>
+
+                <h1>Plan Your Next Adventure with <span>RouteWise</span></h1>
+
+                <p class="rw-description">
+                    Discover destinations, choose the attractions you love,
+                    create a personalized day-wise itinerary and take your
+                    travel plan with you — all in one place.
+                </p>
+
+                <div class="rw-features" aria-label="RouteWise features">
+                    <div class="rw-feature">
+                        <span class="rw-feature-icon"><i class="fa-solid fa-location-dot"></i></span>
+                        Explore<br>Destinations
+                    </div>
+                    <div class="rw-feature">
+                        <span class="rw-feature-icon"><i class="fa-regular fa-calendar-check"></i></span>
+                        Build<br>Itineraries
+                    </div>
+                    <div class="rw-feature">
+                        <span class="rw-feature-icon"><i class="fa-regular fa-map"></i></span>
+                        Discover<br>Attractions
+                    </div>
+                    <div class="rw-feature">
+                        <span class="rw-feature-icon"><i class="fa-solid fa-download"></i></span>
+                        Download<br>Your Plan
+                    </div>
+                </div>
+
+                <div class="rw-actions">
+                    <a class="rw-action rw-action-primary" href="destinations.php">
+                        <i class="fa-solid fa-compass"></i> Explore Destinations
+                    </a>
+                </div>
+
+                <div class="rw-secondary-actions">
+                    <a href="about.html"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> About Us</a>
+                </div>
+
+                <p class="rw-bottom-note">DISCOVER MORE. PLAN SMARTER. TRAVEL HAPPIER.</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
